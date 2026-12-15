@@ -1,0 +1,293 @@
+
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>阿娥鮮甜水果訂購表單</title>
+
+<style>
+/* 整個網頁 */
+body {
+    font-family: "Microsoft JhengHei", sans-serif;
+    background-color: #f8f4ef;
+    margin: 0;
+    padding: 0;
+    color: #4b4038;
+}
+
+/* 網頁標題 */
+header {
+    background-color: #a67c65;
+    color: white;
+    text-align: center;
+    padding: 30px;
+}
+
+header h1 {
+    font-size: 32px;
+    margin: 0;
+}
+
+header p {
+    font-size: 16px;
+}
+
+/* 表格區域 */
+.container {
+    width: 85%;
+    margin: 35px auto;
+    text-align: center;
+}
+
+/* 表格 */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    margin: auto;
+    box-shadow: 0 3px 10px #ddd;
+}
+
+/* 表格標題 */
+th {
+    background-color: #d8b9a5;
+    color: #4b3327;
+    text-align: center;
+    padding: 18px;
+    border: 1px solid #b99b88;
+    font-size: 18px;
+}
+
+/* 表格內容 */
+td {
+    text-align: center;
+    padding: 15px;
+    border: 1px solid #d6c5b9;
+    font-size: 16px;
+}
+
+/* 商品圖片 */
+.product-img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* 商品名稱 */
+.product-name {
+    font-weight: bold;
+    font-size: 17px;
+}
+
+/* 數量輸入框 */
+input[type="number"] {
+    width: 75px;
+    padding: 9px;
+    text-align: center;
+    font-size: 16px;
+    border: 1px solid #b99b88;
+    border-radius: 5px;
+}
+
+/* 合計區域 */
+.total {
+    text-align: right;
+    font-size: 23px;
+    font-weight: bold;
+    margin: 25px 10px;
+    color: #8b5943;
+}
+
+/* 送出按鈕 */
+button {
+    background-color: #a67c65;
+    color: white;
+    font-size: 21px;
+    padding: 15px 55px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    margin: 15px;
+}
+
+button:hover {
+    background-color: #79543f;
+}
+
+/* 頁尾 */
+footer {
+    background-color: #5e4940;
+    color: white;
+    text-align: center;
+    padding: 22px;
+    margin-top: 40px;
+    font-size: 16px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- 網頁標題 -->
+<header>
+    <h1>阿娥鮮甜水果訂購表單<i class="fa fa-star" aria-hidden="true"></i></h1>
+    <p>歡迎光臨！選擇喜歡的水果，保證甜！</p>
+</header>
+
+<div class="container">
+
+    <h2><i class="fa fa-shopping-cart" aria-hidden="true"></i>水果訂購清單</h2>
+
+    <form onsubmit="submitOrder(event)">
+
+    <table>
+
+        <!-- 表格標題 -->
+        <tr>
+            <th>商品名稱</th>
+            <th>商品圖片</th>
+            <th>單價</th>
+            <th>數量</th>
+            <th>小計</th>
+        </tr>
+
+        <!-- 商品一 -->
+        <tr>
+            <td class="product-name">番茄</td>
+            <td>
+                <img class="product-img"
+                src="IMG_0101.jpg"
+                alt="番茄">
+            </td>
+            <td>$50</td>
+            <td>
+                <input type="number" min="0" max="999"
+                value="0" oninput="calculate()"
+                class="quantity">
+            </td>
+            <td class="subtotal">$0</td>
+        </tr>
+
+        <!-- 商品二 -->
+        <tr>
+            <td class="product-name">西瓜</td>
+            <td>
+                <img class="product-img"
+                src="IMG_0102.jpg"
+                alt="西瓜">
+            </td>
+            <td>$200</td>
+            <td>
+                <input type="number" min="0" max="999"
+                value="0" oninput="calculate()"
+                class="quantity">
+            </td>
+            <td class="subtotal">$0</td>
+        </tr>
+
+        <!-- 商品三 -->
+        <tr>
+            <td class="product-name">麝香葡萄</td>
+            <td>
+                <img class="product-img"
+                src="IMG_0103.jpg"
+                alt="麝香葡萄">
+            </td>
+            <td>$150</td>
+            <td>
+                <input type="number" min="0" max="999"
+                value="0" oninput="calculate()"
+                class="quantity">
+            </td>
+            <td class="subtotal">$0</td>
+        </tr>
+
+        <!-- 合計 -->
+        <tr>
+            <td colspan="4" style="text-align:right;font-weight:bold;">
+                商品總計
+            </td>
+            <td id="total">$0</td>
+        </tr>
+
+    </table>
+
+    <div class="total">
+        總金額：<span id="finalTotal">$0</span>
+    </div>
+
+    <button type="submit">送出</button>
+
+    </form>
+</div>
+
+<!-- 頁尾 -->
+<footer>
+    <p>感謝您的訂購！期待再次為您服務！</p>
+    <p>姓名：卓芳妤</p>
+    <p>學號：4B455008</p>
+</footer>
+
+<script>
+
+// 商品單價
+const prices = [350, 500, 250];
+
+// 計算商品小計及總金額
+function calculate() {
+
+    let quantities = document.querySelectorAll(".quantity");
+    let subtotals = document.querySelectorAll(".subtotal");
+
+    let total = 0;
+
+    for (let i = 0; i < quantities.length; i++) {
+
+        let quantity = Number(quantities[i].value);
+
+        // 限制數量0~999
+        if (quantity < 0 || quantities[i].value === "") {
+            quantity = 0;
+            quantities[i].value = 0;
+        }
+
+        if (quantity > 999) {
+            quantity = 999;
+            quantities[i].value = 999;
+        }
+
+        // 計算小計
+        let subtotal = prices[i] * quantity;
+
+        subtotals[i].innerText =
+            "$" + subtotal.toLocaleString();
+
+        // 累加總金額
+        total += subtotal;
+    }
+
+    // 更新總金額
+    document.getElementById("total").innerText =
+        "$" + total.toLocaleString();
+
+    document.getElementById("finalTotal").innerText =
+        "$" + total.toLocaleString();
+}
+
+// 送出表單
+function submitOrder(event) {
+
+    event.preventDefault();
+
+    calculate();
+
+    alert("🎉 訂購資料已送出！感謝您的購買！");
+}
+
+</script>
+
+</body>
+</html>
