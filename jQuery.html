@@ -7,7 +7,7 @@ $(document).ready(function(){
   $("#flip").click(function(){
     $("#panel").slideToggle("slow");
   });
-}); 
+});
 </script>
 <script> 
 $(document).ready(function(){
@@ -27,14 +27,18 @@ $(document).ready(function(){
 #panel, #flip {
   padding: 20px;
   text-align: center;
-  background-color: grey;
+  background-color: white;
   border: solid 1px #c3c3c3;
   font-size: 20px;
+  color: purple;
 }
 
 #panel {
   padding: 50px;
-  display: none;
+  display: none;  
+  background-color: lightpink;
+  color: black;
+  text-align: left
 }
 #weather, #ans {
   padding: 40px;
@@ -42,23 +46,29 @@ $(document).ready(function(){
   background-color: white;
   border: solid 1px #c3c3c3;
   font-size: 40px;
+  color: green;
 }
 
 #ans {
   padding: 40px;
   display: none;
+  background-color: grey;
+  text-align: right;
 }
 #homework, #ans2 {
   padding: 60px;
   text-align: center;
-  background-color: skyblue;
+  background-color: white;;
   border: solid 1px #c3c3c3;
   font-size: 60px;
+  color: red;
 }
 
 #ans2 {
   padding: 60px;
   display: none;
+  background-color: skyblue;
+  text-align: center;
 }
 
 
@@ -66,13 +76,14 @@ $(document).ready(function(){
 </head>
 <body>
  
-<div id="flip">今天星期幾?</div>
+ 4B455008 卓芳妤
+<div id="flip">Q1:今天星期幾?</div>
 <div id="panel">星期一</div>
 
-<div id="weather">今天天氣好嗎?</div>
+<div id="weather">Q2:今天天氣好嗎?</div>
 <div id="ans">很冷</div>
 
-<div id="homework">今天作業很難嗎?</div>
+<div id="homework">Q3:今天作業很難嗎?</div>
 <div id="ans2">簡單</div>
 
 </body>
