@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script> 
+$(document).ready(function(){
+  $("#flip").click(function(){
+    $("#panel").slideToggle("slow");
+  });
+});
+</script>
+<script> 
+$(document).ready(function(){
+  $("#weather").click(function(){
+    $("#ans").slideToggle("slow");
+  });
+});
+</script>
+<script> 
+$(document).ready(function(){
+  $("#homework").click(function(){
+    $("#ans2").slideToggle("slow");
+  });
+});
+</script>
+<style> 
+#panel, #flip {
+  padding: 20px;
+  text-align: center;
+  background-color: grey;
+  border: solid 1px #c3c3c3;
+  font-size: 20px;
+}
+
+#panel {
+  padding: 50px;
+  display: none;
+}
+#weather, #ans {
+  padding: 40px;
+  text-align: center;
+  background-color: white;
+  border: solid 1px #c3c3c3;
+  font-size: 40px;
+}
+
+#ans {
+  padding: 40px;
+  display: none;
+}
+#homework, #ans2 {
+  padding: 60px;
+  text-align: center;
+  background-color: skyblue;
+  border: solid 1px #c3c3c3;
+  font-size: 60px;
+}
+
+#ans2 {
+  padding: 60px;
+  display: none;
+}
+
+
+</style>
+</head>
+<body>
+ 
+<div id="flip">今天星期幾?</div>
+<div id="panel">星期一</div>
+
+<div id="weather">今天天氣好嗎?</div>
+<div id="ans">很冷</div>
+
+<div id="homework">今天作業很難嗎?</div>
+<div id="ans2">簡單</div>
+
+</body>
+</html>
